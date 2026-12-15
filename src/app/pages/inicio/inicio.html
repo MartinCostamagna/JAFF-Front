@@ -1,1 +1,34 @@
-<p>inicio works!</p>
+<div class="divPrincipal">
+
+    <main class="contenidoPrincipal">
+        <h1>Bienvenido/a, {{ nombreUsuario }}</h1>
+
+        <div class="divTarjetas">
+
+            <div class="tarjetaAccion highlight">
+                <h3>Punto de Venta</h3>
+                <p>Comenzar a registrar ventas.</p>
+                <button class="btnPrimario" routerLink="/RegistrarVenta">IR A VENDER</button>
+            </div>
+
+            <div class="tarjetaAccion">
+                <h3>Mi Turno</h3>
+                <p class="status">Estado: <strong>{{ turnoAbierto ? 'ABIERTO' : 'CERRADO' }}</strong></p>
+                <button class="btnSecundario" *ngIf="!turnoAbierto">ABRIR TURNO</button>
+                <button class="btnSecundario" *ngIf="turnoAbierto">CERRAR TURNO</button>
+            </div>
+
+            <div class="tarjetaAccion">
+                <h3>Mercadería</h3>
+                <p>Registrar entradas, salidas o transformaciones.</p>
+                <button class="btnSecundario" routerLink="/movimientos">GESTIONAR</button>
+            </div>
+
+            <div class="tarjetaAccion" *ngIf="rolUsuario === 'Dueña'">
+                <h3>Administración</h3>
+                <p>Gestión de productos, usuarios y reportes.</p>
+                <button class="btnSecundario" routerLink="/admin">PANEL ADMIN</button>
+            </div>
+        </div>
+    </main>
+</div>

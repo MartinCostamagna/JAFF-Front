@@ -1,0 +1,86 @@
+.divPrincipal {
+    min-height: calc(100vh - 80px);
+    background: linear-gradient(135deg, #e03f7a 0%, #0130a0 100%);
+
+}
+
+.contenidoPrincipal {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: white;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+
+.divTarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.tarjetaAccion {
+    background-color: #d9d6e0;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s;
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+
+    h3 {
+        margin-top: 0;
+        color: #1a1a1a;
+        font-size: 1.3rem;
+    }
+
+    p {
+        color: #555;
+        margin-bottom: 20px;
+        flex-grow: 1;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btnPrimario {
+        background-color: #0130a0;
+        color: white;
+
+        &:hover {
+            background-color: #012275;
+        }
+    }
+
+    .btnSecundario {
+        background-color: transparent;
+        border: 2px solid #7b90b8;
+        color: #7b90b8;
+
+        &:hover {
+            background-color: #0130a0;
+            color: white;
+        }
+    }
+}
+
+/* Destacar la caja principal de Ventas */
+.highlight {
+    border: 2px solid #c43869;
+}

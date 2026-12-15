@@ -1,0 +1,221 @@
+.divPrincipal {
+    min-height: calc(100vh - 80px);
+    background: linear-gradient(135deg, #e03f7a 0%, #0130a0 100%);
+    padding: 30px 20px 50px 20px;
+}
+
+.divContenedor {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.divEncabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h1 {
+    color: white;
+    margin: 0;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    color: #202b7a;
+    font-size: 1.25rem;
+}
+
+.divTarjetasSeccion {
+    background-color: #d9d6e0;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    margin-bottom: 25px;
+}
+
+.formCategoria {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.divCampo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 240px;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #202b7a;
+    margin-bottom: 5px;
+}
+
+.inputs {
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid #b5b1c0;
+    padding: 0 12px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    width: 100%;
+}
+
+.divAccionesForm {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.divBarraTabla {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.divBarraTabla h2 {
+    margin: 0;
+}
+
+.inputBuscador {
+    max-width: 260px;
+}
+
+/* Tabla */
+.tablaResponsive {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #bdb9c7;
+}
+
+table {
+    background-color: #ffffff;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: #202b7a;
+    color: #ffffff;
+    padding: 12px 14px;
+    text-align: center;
+    font-weight: 600;
+}
+
+td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e0dce8;
+    text-align: center;
+    color: #222;
+}
+
+tbody tr:hover {
+    background-color: #f4f2f8;
+}
+
+.textoIzquierda {
+    text-align: left;
+}
+
+.filaVacia {
+    padding: 28px;
+    color: #666;
+    font-style: italic;
+}
+
+.celdaAcciones {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Botones */
+button {
+    height: 38px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btnPrimario {
+    background-color: #0130a0;
+    color: white;
+}
+
+.btnPrimario:hover:not(:disabled) {
+    background-color: #012275;
+}
+
+.btnSecundario {
+    background-color: transparent;
+    border: 2px solid #7b90b8;
+    color: #4a5c82;
+}
+
+.btnSecundario:hover {
+    background-color: #7b90b8;
+    color: white;
+}
+
+.btnVolver {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #202b7a;
+}
+
+.btnVolver:hover {
+    background-color: #c43869;
+    color: white;
+}
+
+.btnTablaEditar {
+    height: 30px;
+    padding: 0 14px;
+    background-color: #e3e8f8;
+    color: #0130a0;
+    font-size: 0.85rem;
+}
+
+.btnTablaEditar:hover {
+    background-color: #0130a0;
+    color: white;
+}
+
+@media screen and (max-width: 600px) {
+    .divEncabezado {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .inputBuscador {
+        max-width: 100%;
+    }
+
+    .divAccionesForm,
+    .divAccionesForm button {
+        width: 100%;
+    }
+}

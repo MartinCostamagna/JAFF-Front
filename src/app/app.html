@@ -1,3 +1,20 @@
+<nav class="navbar" *ngIf="mostrarNavbar">
+    <div class="DivInfoKiosco">
+        <img src="imagenes/LogoSinFondo.png" alt="JAFF Logo" class="logo-mini" (click)="toggleMenu()">
+        <span class="titulo-navbar">JAFF Maxikiosco</span>
+    </div>
+
+    <div class="DivBtnLogout">
+        <button class="btn-logout" (click)="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+
+    <div class="Menu" [class.activo]="menuAbierto">
+        <a routerLink="/inicio" (click)="cerrarMenu()">Inicio</a>
+        <a routerLink="/RegistrarVenta" (click)="cerrarMenu()">Registrar Venta</a>
+        <a routerLink="/admin" (click)="cerrarMenu()">Administración</a>
+    </div>
+</nav>
+
 <div class="divContenidoPrincipal">
     <router-outlet></router-outlet>
 </div>

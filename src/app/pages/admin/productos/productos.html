@@ -1,0 +1,149 @@
+<div class="divPrincipal">
+    <div class="divContenedor">
+        <div class="divEncabezado">
+            <h1>Gestión de Productos</h1>
+            <button type="button" class="btnVolver" routerLink="/admin">← Volver al Panel</button>
+        </div>
+
+        <!-- Formulario de Alta / Edición -->
+        <div class="divTarjetasSeccion">
+            <h2>{{ productoEditando ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
+
+            <form class="formProducto" [formGroup]="productoForm" (ngSubmit)="guardarProducto()">
+                <div class="gridCampos">
+                    <div class="divCampo">
+                        <label for="codigoDeBarras">Código de Barras</label>
+                        <input type="text" id="codigoDeBarras" formControlName="codigoDeBarras" class="inputs"
+                            placeholder="Escaneá o escribí el código" autocomplete="off" />
+                    </div>
+
+                    <div class="divCampo campoAncho">
+                        <label for="descripcion">Descripción</label>
+                        <input type="text" id="descripcion" formControlName="descripcion" class="inputs"
+                            placeholder="Ingrese una descripcion del producto" autocomplete="off" />
+                    </div>
+
+                    <div class="divCampo">
+                        <label for="idMarca">Marca</label>
+                        <select id="idMarca" formControlName="idMarca" class="inputs">
+                            <option [ngValue]="null">Seleccionar Marca</option>
+                            <option *ngFor="let m of listaMarcas" [ngValue]="m.idMarca">
+                                {{ m.nombre }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="divCampo">
+                        <label for="idCategoria">Categoría</label>
+                        <select id="idCategoria" formControlName="idCategoria" class="inputs">
+                            <option [ngValue]="null">Seleccionar categoría</option>
+                            <option *ngFor="let c of listaCategorias" [ngValue]="c.idCategoria">
+                                {{ c.nombre }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="divCampo">
+                        <label for="unidadMedida">Unidad de Medida</label>
+                        <select id="unidadMedida" formControlName="unidadMedida" class="inputs">
+                            <option value="Unidad">Unidad</option>
+                            <option value="Kilogramo">Kilogramo</option>
+                            <option value="Gramo">Gramo</option>
+                        </select>
+                    </div>
+
+                    <div class="divCampo">
+                        <label for="porcentajeGanancia">% Ganancia</label>
+                        <input type="number" id="porcentajeGanancia" formControlName="porcentajeGanancia" min="0"
+                            step="0.01" class="inputs" placeholder="0" />
+                    </div>
+
+                    <div class="divCampo">
+                        <label for="precioVenta">Precio de Venta ($)</label>
+                        <input type="number" id="precioVenta" formControlName="precioVenta" min="0" step="0.01"
+                            class="inputs inputFoco" placeholder="0.00" />
+                    </div>
+
+                    <div class="divCampo">
+                        <label for="stock">Stock Actual</label>
+                        <input type="number" id="stock" formControlName="stock" min="0" step="0.01" class="inputs"
+                            placeholder="0" />
+                    </div>
+
+                    <div class="divCampo">
+                        <label for="stockMinimo">Stock Mínimo</label>
+                        <input type="number" id="stockMinimo" formControlName="stockMinimo" min="0" step="0.01"
+                            class="inputs" placeholder="0" />
+                    </div>
+
+                    <div class="divCampoCheck">
+                        <input type="checkbox" id="esElaborado" formControlName="esElaborado" />
+                        <label for="esElaborado">Es producto elaborado</label>
+                    </div>
+                </div>
+
+                <div class="divAccionesForm">
+                    <button type="submit" class="btnPrimario" [disabled]="productoForm.invalid">
+                        {{ productoEditando ? 'Guardar Cambios' : 'Registrar Producto' }}
+                    </button>
+                    <button type="button" class="btnSecundario" *ngIf="productoEditando" (click)="cancelarEdicion()">
+                        Cancelar Edición
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Listado de Productos -->
+        <div class="divTarjetasSeccion">
+            <div class="divBarraTabla">
+                <h2>Catálogo de Productos ({{ productosFiltrados.length }})</h2>
+                <input type="text" class="inputs inputBuscador" placeholder="Buscar por código, descripción, marca..."
+                    [(ngModel)]="filtroTexto" (input)="filtrarProductos()" />
+            </div>
+
+            <div class="tablaResponsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th class="textoIzquierda">Descripción</th>
+                            <th>Marca</th>
+                            <th>Categoría</th>
+                            <th>Unidad</th>
+                            <th>% Gan.</th>
+                            <th>Precio Venta</th>
+                            <th>Stock</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let prod of productosFiltrados">
+                            <td>{{ prod.codigoDeBarras }}</td>
+                            <td class="textoIzquierda">
+                                <strong>{{ prod.descripcion }}</strong>
+                                <span class="badgeElaborado" *ngIf="prod.esElaborado">Elaborado</span>
+                            </td>
+                            <td>{{ prod.marca?.nombre }}</td>
+                            <td>{{ prod.categoria?.nombre }}</td>
+                            <td>{{ prod.unidadMedida }}</td>
+                            <td>{{ prod.porcentajeGanancia }}%</td>
+                            <td><strong>{{ prod.precioVenta | currency }}</strong></td>
+                            <td [class.stockBajo]="prod.stock <= prod.stockMinimo">
+                                <strong>{{ prod.stock }}</strong>
+                                <small class="textoMinimo">(mín: {{ prod.stockMinimo }})</small>
+                            </td>
+                            <td class="celdaAcciones">
+                                <button type="button" class="btnTablaEditar" (click)="seleccionarParaEditar(prod)">
+                                    Editar
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="productosFiltrados.length === 0">
+                            <td colspan="9" class="filaVacia">No se encontraron productos registrados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,335 @@
+.divPrincipal {
+    min-height: calc(100vh - 80px);
+    background: linear-gradient(135deg, #e03f7a 0%, #0130a0 100%);
+    padding: 30px 20px;
+}
+
+.divContenedorVenta {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: white;
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.divTarjetasSeccion {
+    background-color: #d9d6e0;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    margin-bottom: 25px;
+}
+
+/* Buscador */
+.formBusquedaProducto {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.divCodigoBusqueda {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    max-width: 400px;
+}
+
+/* Datos del producto encontrado */
+.formDatos {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #bdb9c7;
+    flex-wrap: wrap;
+}
+
+.divCampoDato {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 140px;
+}
+
+.campoChico {
+    max-width: 110px;
+    min-width: 90px;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #202b7a;
+    margin-bottom: 5px;
+}
+
+.inputs {
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid #b5b1c0;
+    padding: 0 12px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    width: 100%;
+}
+
+.inputs:disabled {
+    background-color: #eceaf0;
+    color: #444;
+    cursor: default;
+}
+
+.inputFoco {
+    border: 2px solid #0130a0;
+    font-weight: bold;
+}
+
+/* Saca flechitas del input number */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Tabla */
+.tablaResponsive {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #bdb9c7;
+}
+
+table {
+    background-color: #ffffff;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: #202b7a;
+    color: #ffffff;
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 600;
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e0dce8;
+    text-align: center;
+    color: #222;
+}
+
+tbody tr:hover {
+    background-color: #f4f2f8;
+}
+
+.textoIzquierda {
+    text-align: left;
+}
+
+.filaVacia {
+    padding: 30px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Panel de Cobro (Modalidad, Medios de Pago, Vuelto y Total) */
+.divPanelCobro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #bdb9c7;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.divControlesPago {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 300px;
+}
+
+.divFilaControl {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.divCampoControl {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 170px;
+}
+
+.divCajaResaltada {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #eceaf0;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border-left: 4px solid #0130a0;
+    flex-wrap: wrap;
+}
+
+.divCajaEfectivo {
+    border-left-color: #2e7d32;
+}
+
+.divDatoCalculado {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 140px;
+}
+
+.divDatoCalculado span {
+    font-size: 0.85rem;
+    color: #555;
+    font-weight: 600;
+}
+
+.divDatoCalculado strong {
+    font-size: 1.25rem;
+    color: #1a1a1a;
+}
+
+.textoAlerta {
+    color: #c43869 !important;
+}
+
+.divTotalBox {
+    background-color: #ffffff;
+    padding: 18px 25px;
+    border-radius: 12px;
+    border: 2px solid #202b7a;
+    text-align: right;
+    min-width: 220px;
+}
+
+.divTotalBox span {
+    font-size: 0.95rem;
+    color: #555;
+    font-weight: 600;
+}
+
+.divTotalBox h2 {
+    margin: 5px 0 0 0;
+    font-size: 2.1rem;
+    color: #202b7a;
+}
+
+/* Botones */
+button {
+    height: 40px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btnPrimario {
+    background-color: #0130a0;
+    color: white;
+}
+
+.btnPrimario:hover:not(:disabled) {
+    background-color: #012275;
+}
+
+.btnAgregar,
+.btnConfirmar {
+    background-color: #c43869;
+    color: white;
+}
+
+.btnAgregar:hover:not(:disabled),
+.btnConfirmar:hover:not(:disabled) {
+    background-color: #a32b55;
+}
+
+.btnSecundario {
+    background-color: transparent;
+    border: 2px solid #7b90b8;
+    color: #4a5c82;
+}
+
+.btnSecundario:hover {
+    background-color: #7b90b8;
+    color: white;
+}
+
+.btnEliminar {
+    height: 28px;
+    width: 28px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #f8d7da;
+    color: #c43869;
+    font-size: 0.85rem;
+}
+
+.btnEliminar:hover {
+    background-color: #c43869;
+    color: white;
+}
+
+.divBotones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+@media screen and (max-width: 768px) {
+    .divTotalBox {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .divCodigoBusqueda,
+    .divCampoDato,
+    .campoChico {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .divPanelCobro {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .divBotones {
+        flex-direction: column-reverse;
+    }
+
+    .divBotones button {
+        width: 100%;
+    }
+}

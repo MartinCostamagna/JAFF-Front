@@ -1,0 +1,129 @@
+.divPrincipal {
+    min-height: calc(100vh - 80px);
+    background: linear-gradient(135deg, #e03f7a 0%, #0130a0 100%);
+    padding: 30px 20px 50px 20px;
+}
+
+.divContenedorAdmin {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.divEncabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h1 {
+    color: white;
+    margin: 0;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tituloGrupo {
+    color: #ffffff;
+    font-size: 1.15rem;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.divTarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.tarjetaAccion {
+    background-color: #d9d6e0;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s;
+}
+
+.tarjetaAccion:hover {
+    transform: translateY(-5px);
+}
+
+.tarjetaAccion h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #202b7a;
+    font-size: 1.25rem;
+}
+
+.tarjetaAccion p {
+    color: #444;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.tarjetaAccion button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btnPrimario {
+    background-color: #0130a0;
+    color: white;
+}
+
+.btnPrimario:hover {
+    background-color: #012275;
+}
+
+.btnSecundario {
+    background-color: transparent;
+    border: 2px solid #7b90b8 !important;
+    color: #4a5c82;
+}
+
+.btnSecundario:hover {
+    background-color: #0130a0;
+    border-color: #0130a0 !important;
+    color: white;
+}
+
+.btnVolver {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #202b7a;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btnVolver:hover {
+    background-color: #c43869;
+    color: white;
+}
+
+.highlight {
+    border: 2px solid #c43869;
+}
+
+@media screen and (max-width: 600px) {
+    .divEncabezado {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+}

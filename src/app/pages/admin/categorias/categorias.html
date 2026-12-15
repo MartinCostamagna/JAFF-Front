@@ -1,0 +1,63 @@
+<div class="divPrincipal">
+    <div class="divContenedor">
+        <div class="divEncabezado">
+            <h1>Gestión de Categorías</h1>
+            <button type="button" class="btnVolver" routerLink="/admin">← Volver al Panel</button>
+        </div>
+
+        <!-- Formulario de alta / Edición -->
+        <div class="divTarjetasSeccion">
+            <h2>{{ categoriaEditando ? 'Editar Categoría' : 'Nueva Categoría' }}</h2>
+
+            <form class="formCategoria" [formGroup]="categoriaForm" (ngSubmit)="guardarCategoria()">
+                <div class="divCampo">
+                    <label for="nombre">Nombre de la Categoría</label>
+                    <input type="text" id="nombre" formControlName="nombre" class="inputs"
+                        placeholder="Ingrese el nombre de la categoría" autocomplete="off" />
+                </div>
+
+                <div class="divAccionesForm">
+                    <button type="submit" class="btnPrimario" [disabled]="categoriaForm.invalid">
+                        {{ categoriaEditando ? 'Guardar Cambios' : 'Registrar Categoría' }}
+                    </button>
+                    <button type="button" class="btnSecundario" *ngIf="categoriaEditando" (click)="cancelarEdicion()">
+                        Cancelar Edición
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Listado de Categorías -->
+        <div class="divTarjetasSeccion">
+            <div class="divBarraTabla">
+                <h2>Categorías Registradas ({{ categoriasFiltradas.length }})</h2>
+                <input type="text" class="inputs inputBuscador" placeholder="Filtrar por nombre..."
+                    [(ngModel)]="filtroTexto" (input)="filtrarCategorias()" />
+            </div>
+
+            <div class="tablaResponsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="textoIzquierda">Nombre</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let cat of categoriasFiltradas">
+                            <td class="textoIzquierda"><strong>{{ cat.nombre }}</strong></td>
+                            <td class="celdaAcciones">
+                                <button type="button" class="btnTablaEditar" (click)="seleccionarParaEditar(cat)">
+                                    Editar
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="categoriasFiltradas.length === 0">
+                            <td colspan="3" class="filaVacia">No se encontraron categorías registradas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

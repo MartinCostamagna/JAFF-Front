@@ -1,0 +1,63 @@
+<div class="divPrincipal">
+    <div class="divContenedor">
+        <div class="divEncabezado">
+            <h1>Gestión de Marcas</h1>
+            <button type="button" class="btnVolver" routerLink="/admin">← Volver al Panel</button>
+        </div>
+
+        <!-- Formulario de Alta / Edición -->
+        <div class="divTarjetasSeccion">
+            <h2>{{ marcaEditando ? 'Editar Marca' : 'Nueva Marca' }}</h2>
+
+            <form class="formMarca" [formGroup]="marcaForm" (ngSubmit)="guardarMarca()">
+                <div class="divCampo">
+                    <label for="nombre">Nombre de la Marca</label>
+                    <input type="text" id="nombre" formControlName="nombre" class="inputs"
+                        placeholder="Ingrese el nombre de la marca" autocomplete="off" />
+                </div>
+
+                <div class="divAccionesForm">
+                    <button type="submit" class="btnPrimario" [disabled]="marcaForm.invalid">
+                        {{ marcaEditando ? 'Guardar Cambios' : 'Registrar Marca' }}
+                    </button>
+                    <button type="button" class="btnSecundario" *ngIf="marcaEditando" (click)="cancelarEdicion()">
+                        Cancelar Edición
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Listado de Marcas -->
+        <div class="divTarjetasSeccion">
+            <div class="divBarraTabla">
+                <h2>Marcas Registradas ({{ marcasFiltradas.length }})</h2>
+                <input type="text" class="inputs inputBuscador" placeholder="Filtrar por nombre..."
+                    [(ngModel)]="filtroTexto" (input)="filtrarMarcas()" />
+            </div>
+
+            <div class="tablaResponsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="textoIzquierda">Nombre</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let marca of marcasFiltradas">
+                            <td class="textoIzquierda"><strong>{{ marca.nombre }}</strong></td>
+                            <td class="celdaAcciones">
+                                <button type="button" class="btnTablaEditar" (click)="seleccionarParaEditar(marca)">
+                                    Editar
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="marcasFiltradas.length === 0">
+                            <td colspan="3" class="filaVacia">No se encontraron marcas registradas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

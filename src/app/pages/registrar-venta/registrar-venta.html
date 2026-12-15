@@ -1,0 +1,176 @@
+<div class="divPrincipal">
+    <div class="divContenedorVenta">
+        <h1>Registrar Venta</h1>
+
+        <!-- Buscador y carga -->
+        <div class="divTarjetasSeccion">
+            <form class="formBusquedaProducto" [formGroup]="busquedaProductoForm" (ngSubmit)="submitBusquedaProducto()">
+                <div class="divCodigoBusqueda">
+                    <label for="CodigoDeBarra">Código de Barras</label>
+                    <input type="text" id="CodigoDeBarra" placeholder="Escaneá o escribí el código" class="inputs"
+                        formControlName="codigoDeBarras" autofocus />
+                </div>
+                <button type="submit" class="btnPrimario">Buscar</button>
+            </form>
+
+            <!-- Datos del producto -->
+            <form class="formDatos" [formGroup]="inputsDatosForm" (ngSubmit)="submitAgregarALista()"
+                *ngIf="productoEncontrado">
+                <div class="divCampoDato">
+                    <label>Descripción</label>
+                    <input type="text" formControlName="descripcion" class="inputs" />
+                </div>
+                <div class="divCampoDato">
+                    <label>Marca</label>
+                    <input type="text" formControlName="marca" class="inputs" />
+                </div>
+                <div class="divCampoDato campoChico">
+                    <label>Stock</label>
+                    <input type="text" formControlName="stock" class="inputs" />
+                </div>
+                <div class="divCampoDato campoChico">
+                    <label>Precio Unit.</label>
+                    <input type="text" formControlName="precioVenta" class="inputs" />
+                </div>
+                <div class="divCampoDato campoChico">
+                    <label for="Cantidad">Cantidad</label>
+                    <input type="number" id="Cantidad" formControlName="cantidad" class="inputs inputFoco"
+                        autocomplete="off" />
+                </div>
+                <button type="submit" class="btnAgregar">Agregar</button>
+            </form>
+        </div>
+
+        <!-- Detalle de Venta y Cobro -->
+        <div class="divTarjetasSeccion">
+            <form [formGroup]="registroVentaForm">
+                <div class="tablaResponsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Descripción</th>
+                                <th>Marca</th>
+                                <th>Precio Unit.</th>
+                                <th>Cant.</th>
+                                <th>Subtotal</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let prod of listaProductos; let i = index">
+                                <td>{{ prod.codigoDeBarras }}</td>
+                                <td class="textoIzquierda">{{ prod.descripcion }}</td>
+                                <td>{{ prod.marca?.nombre || prod.marca }}</td>
+                                <td>{{ prod.precioVenta | currency }}</td>
+                                <td><strong>{{ prod.cantidadVenta }}</strong></td>
+                                <td><strong>{{ prod.subtotal | currency }}</strong></td>
+                                <td>
+                                    <button type="button" class="btnEliminar" (click)="quitarProducto(i)">✕</button>
+                                </td>
+                            </tr>
+                            <tr *ngIf="listaProductos.length === 0">
+                                <td colspan="7" class="filaVacia">Todavía no hay productos cargados en esta venta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Panel de Cobro -->
+                <div class="divPanelCobro">
+                    <!-- Columna Izquierda: Modalidad, Medios de Pago y Cliente -->
+                    <div class="divControlesPago">
+                        <div class="divFilaControl">
+                            <div class="divCampoControl">
+                                <label for="tipoCobro">Modalidad de Cobro</label>
+                                <select id="tipoCobro" formControlName="tipoCobro" class="inputs">
+                                    <option value="TOTAL">Pago Total</option>
+                                    <option value="CUENTA_CORRIENTE">Cuenta Corriente (100%)</option>
+                                    <option value="MIXTO">Pago Mixto (Entrega + Cta. Cte.)</option>
+                                </select>
+                            </div>
+
+                            <!-- Medio de pago y cuenta destino (visible en Pago Total o Mixto) -->
+                            <div class="divCampoControl"
+                                *ngIf="registroVentaForm.get('tipoCobro')?.value !== 'CUENTA_CORRIENTE'">
+                                <label for="idMetodoPago">Medio de Pago</label>
+                                <select id="idMetodoPago" formControlName="idMetodoPago" class="inputs">
+                                    <option [ngValue]="null">-- Seleccionar --</option>
+                                    <option *ngFor="let mp of listaMetodosPago" [ngValue]="mp.idMetodoPago">
+                                        {{ mp.nombre }}
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="divCampoControl"
+                                *ngIf="registroVentaForm.get('tipoCobro')?.value !== 'CUENTA_CORRIENTE'">
+                                <label for="idCuentaDestino">Cuenta Destino</label>
+                                <select id="idCuentaDestino" formControlName="idCuentaDestino" class="inputs">
+                                    <option [ngValue]="null">-- Seleccionar --</option>
+                                    <option *ngFor="let cd of listaCuentasDestino" [ngValue]="cd.idCuentaDestino">
+                                        {{ cd.nombre }}
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- Selector de cliente (visible en Cuenta Corriente o Mixto) -->
+                            <div class="divCampoControl" *ngIf="registroVentaForm.get('tipoCobro')?.value !== 'TOTAL'">
+                                <label for="idCliente">Cliente (Cuenta Corriente)</label>
+                                <select id="idCliente" formControlName="idCliente" class="inputs">
+                                    <option [ngValue]="null">-- Seleccionar cliente --</option>
+                                    <option *ngFor="let cli of listaClientes" [ngValue]="cli.idCliente">
+                                        {{ cli.nombre }} {{ cli.apellido }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Desglose para Pago Mixto -->
+                        <div class="divCajaResaltada" *ngIf="registroVentaForm.get('tipoCobro')?.value === 'MIXTO'">
+                            <div class="divCampoControl">
+                                <label for="montoAbonado">Monto que entrega hoy ($)</label>
+                                <input type="number" id="montoAbonado" formControlName="montoAbonado" min="0"
+                                    [max]="totalVenta" class="inputs inputFoco" placeholder="0.00" />
+                            </div>
+                            <div class="divDatoCalculado">
+                                <span>Saldo a Cuenta Corriente:</span>
+                                <strong class="textoAlerta">{{ saldoCuentaCorriente | currency }}</strong>
+                            </div>
+                        </div>
+
+                        <!-- Desglose para Efectivo y Vuelto -->
+                        <div class="divCajaResaltada divCajaEfectivo"
+                            *ngIf="registroVentaForm.get('tipoCobro')?.value !== 'CUENTA_CORRIENTE' && esEfectivo()">
+                            <div class="divCampoControl">
+                                <label for="pagaCon">Abona con ($)</label>
+                                <input type="number" id="pagaCon" formControlName="pagaCon" min="0"
+                                    class="inputs inputFoco" placeholder="0.00" />
+                            </div>
+                            <div class="divDatoCalculado">
+                                <span>Vuelto Calculado:</span>
+                                <strong>{{ vueltoCalculado | currency }}</strong>
+                            </div>
+                            <div class="divCampoControl">
+                                <label for="vueltoEntregado">Vuelto Entregado ($)</label>
+                                <input type="number" id="vueltoEntregado" formControlName="vueltoEntregado" min="0"
+                                    class="inputs" placeholder="0.00" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Total General -->
+                    <div class="divTotalBox">
+                        <span>Total a Cobrar</span>
+                        <h2>{{ totalVenta | currency }}</h2>
+                    </div>
+                </div>
+
+                <div class="divBotones">
+                    <button type="button" class="btnSecundario" routerLink="/inicio">Cancelar</button>
+                    <button type="button" class="btnConfirmar" (click)="confirmarVenta()"
+                        [disabled]="listaProductos.length === 0">Confirmar Venta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

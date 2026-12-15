@@ -1,0 +1,63 @@
+<div class="divPrincipal">
+    <div class="divContenedor">
+        <div class="divEncabezado">
+            <h1>Gestión de Proveedores</h1>
+            <button type="button" class="btnVolver" routerLink="/admin">← Volver al Panel</button>
+        </div>
+
+        <!-- Formulario de Alta / Edición -->
+        <div class="divTarjetasSeccion">
+            <h2>{{ proveedorEditando ? 'Editar Proveedor' : 'Nuevo Proveedor' }}</h2>
+
+            <form class="formProveedor" [formGroup]="proveedorForm" (ngSubmit)="guardarProveedor()">
+                <div class="divCampo">
+                    <label for="nombre">Nombre del Proveedor</label>
+                    <input type="text" id="nombre" formControlName="nombre" class="inputs"
+                        placeholder="Ingrese el nombre del proveedor" autocomplete="off" />
+                </div>
+
+                <div class="divAccionesForm">
+                    <button type="submit" class="btnPrimario" [disabled]="proveedorForm.invalid">
+                        {{ proveedorEditando ? 'Guardar Cambios' : 'Registrar Proveedor' }}
+                    </button>
+                    <button type="button" class="btnSecundario" *ngIf="proveedorEditando" (click)="cancelarEdicion()">
+                        Cancelar Edición
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Listado de Proveedores -->
+        <div class="divTarjetasSeccion">
+            <div class="divBarraTabla">
+                <h2>Proveedores Registrados ({{ proveedoresFiltrados.length }})</h2>
+                <input type="text" class="inputs inputBuscador" placeholder="Filtrar por nombre..."
+                    [(ngModel)]="filtroTexto" (input)="filtrarProveedores()" />
+            </div>
+
+            <div class="tablaResponsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="textoIzquierda">Nombre</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let prov of proveedoresFiltrados">
+                            <td class="textoIzquierda"><strong>{{ prov.nombre }}</strong></td>
+                            <td class="celdaAcciones">
+                                <button type="button" class="btnTablaEditar" (click)="seleccionarParaEditar(prov)">
+                                    Editar
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="proveedoresFiltrados.length === 0">
+                            <td colspan="3" class="filaVacia">No se encontraron proveedores registrados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
