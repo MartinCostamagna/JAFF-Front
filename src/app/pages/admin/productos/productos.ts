@@ -94,7 +94,6 @@ export class Productos implements OnInit {
       unidadMedida: raw.unidadMedida,
       porcentajeGanancia: Number(raw.porcentajeGanancia),
       precioVenta: Number(raw.precioVenta),
-      stock: Number(raw.stock),
       stockMinimo: Number(raw.stockMinimo),
       esElaborado: Boolean(raw.esElaborado)
     };
@@ -112,6 +111,7 @@ export class Productos implements OnInit {
     } else {
       const createDto = {
         codigoDeBarras: raw.codigoDeBarras.trim(),
+        stock: Number(raw.stock),
         ...dtoBase
       };
 
@@ -128,6 +128,7 @@ export class Productos implements OnInit {
   seleccionarParaEditar(prod: any): void {
     this.productoEditando = prod;
     this.productoForm.get('codigoDeBarras')?.disable();
+    this.productoForm.get('stock')?.disable();
     this.productoForm.patchValue({
       codigoDeBarras: prod.codigoDeBarras,
       descripcion: prod.descripcion,
@@ -146,6 +147,7 @@ export class Productos implements OnInit {
   cancelarEdicion(): void {
     this.productoEditando = null;
     this.productoForm.get('codigoDeBarras')?.enable();
+    this.productoForm.get('stock')?.enable();
     this.resetearFormulario();
   }
 

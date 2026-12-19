@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { LoginCredentials } from '../interfaces/login-credentials.interface';
 import { LoginResponse, UsuarioSesion } from '../interfaces/login-response.interface';
+import { environment } from '../../environments/environment';
 
 const TOKEN_KEY = 'jaff_token';
 const USUARIO_KEY = 'jaff_usuario';
@@ -11,7 +12,7 @@ const USUARIO_KEY = 'jaff_usuario';
     providedIn: 'root'
 })
 export class AuthService {
-    private readonly baseUrl = 'http://localhost:3000/auth';
+    private readonly baseUrl = `${environment.apiUrl}/auth`;
     private authStatusSubject = new BehaviorSubject<boolean>(this.tieneTokenValido());
     public authStatus$ = this.authStatusSubject.asObservable();
 
