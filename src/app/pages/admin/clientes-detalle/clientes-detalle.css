@@ -1,0 +1,212 @@
+.divPrincipal {
+    min-height: calc(100vh - 80px);
+    background: linear-gradient(135deg, #e03f7a 0%, #0130a0 100%);
+    padding: 30px 20px 50px 20px;
+}
+
+.divContenedor {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.divEncabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h1 {
+    color: white;
+    margin: 0;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    margin: 0 0 16px 0;
+    color: #202b7a;
+    font-size: 1.25rem;
+}
+
+.divTarjetasSeccion {
+    background-color: #d9d6e0;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    margin-bottom: 25px;
+}
+
+.resumenCabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #bdb9c7;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.labelSaldo {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.valorSaldo {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+.saldoDeudor {
+    color: #c43869;
+}
+
+.saldoAlDia {
+    color: #155724;
+}
+
+.badgeEstado,
+.badgeTabla {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.badgeDeudor,
+.badgeVenta {
+    background-color: #f8d7da;
+    color: #c43869;
+}
+
+.badgeAlDia,
+.badgePago {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.formPago {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.divCampo {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #202b7a;
+    margin-bottom: 5px;
+}
+
+.inputs {
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid #b5b1c0;
+    padding: 0 12px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    width: 100%;
+}
+
+.inputFoco {
+    border: 2px solid #0130a0;
+    font-weight: bold;
+}
+
+.tablaResponsive {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #bdb9c7;
+}
+
+table {
+    background-color: #ffffff;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: #202b7a;
+    color: #ffffff;
+    padding: 12px 14px;
+    text-align: center;
+    font-weight: 600;
+}
+
+td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e0dce8;
+    text-align: center;
+    color: #222;
+}
+
+tbody tr:hover {
+    background-color: #f4f2f8;
+}
+
+.filaVacia {
+    padding: 28px;
+    color: #666;
+    font-style: italic;
+}
+
+button {
+    height: 38px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btnPrimario {
+    background-color: #0130a0;
+    color: white;
+}
+
+.btnPrimario:hover:not(:disabled) {
+    background-color: #012275;
+}
+
+.btnVolver {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #202b7a;
+}
+
+.btnVolver:hover {
+    background-color: #c43869;
+    color: white;
+}
+
+@media screen and (max-width: 700px) {
+    .formPago {
+        grid-template-columns: 1fr;
+    }
+
+    .divEncabezado {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+}

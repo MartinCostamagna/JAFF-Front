@@ -1,1 +1,74 @@
-<p>clientes works!</p>
+<div class="divPrincipal">
+    <div class="divContenedor">
+        <div class="divEncabezado">
+            <h1>Gestión de Clientes</h1>
+            <button type="button" class="btnVolver" routerLink="/admin">← Volver al Panel</button>
+        </div>
+
+        <!-- Formulario de Alta / Edición -->
+        <div class="divTarjetasSeccion">
+            <h2>{{ clienteEditando ? 'Editar Cliente' : 'Nuevo Cliente' }}</h2>
+
+            <form class="formCliente" [formGroup]="clienteForm" (ngSubmit)="guardarCliente()">
+                <div class="divCampo">
+                    <label for="nombre">Nombre del Cliente</label>
+                    <input type="text" id="nombre" formControlName="nombre" class="inputs"
+                        placeholder="Ingrese el nombre del cliente" />
+                </div>
+
+                <div class="divAccionesForm">
+                    <button type="submit" class="btnPrimario" [disabled]="clienteForm.invalid">
+                        {{ clienteEditando ? 'Guardar Cambios' : 'Registrar Cliente' }}
+                    </button>
+                    <button type="button" class="btnSecundario" *ngIf="clienteEditando" (click)="cancelarEdicion()">
+                        Cancelar Edición
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Listado de Clientes -->
+        <div class="divTarjetasSeccion">
+            <div class="divBarraTabla">
+                <h2>Clientes Registrados ({{ clientesFiltrados.length }})</h2>
+                <input type="text" class="inputs inputBuscador" placeholder="Filtrar por nombre..."
+                    [(ngModel)]="filtroTexto" (input)="filtrarClientes()" />
+            </div>
+
+            <div class="tablaResponsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th class="textoIzquierda">Nombre</th>
+                            <th>Saldo Actual</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let cliente of clientesFiltrados">
+                            <td>{{ cliente.idCliente }}</td>
+                            <td class="textoIzquierda"><strong>{{ cliente.nombre }}</strong></td>
+                            <td [class.saldoDeudor]="obtenerSaldoNumerico(cliente) > 0"
+                                [class.saldoAlDia]="obtenerSaldoNumerico(cliente) <= 0">
+                                <strong>{{ obtenerSaldoNumerico(cliente) | currency }}</strong>
+                            </td>
+                            <td class="celdaAcciones">
+                                <button type="button" class="btnTablaVer"
+                                    [routerLink]="['/admin/clientes', cliente.idCliente]">
+                                    Ver Cuenta
+                                </button>
+                                <button type="button" class="btnTablaEditar" (click)="seleccionarParaEditar(cliente)">
+                                    Editar
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="clientesFiltrados.length === 0">
+                            <td colspan="4" class="filaVacia">No se encontraron clientes registrados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

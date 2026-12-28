@@ -14,6 +14,7 @@ import { Clientes } from './pages/admin/clientes/clientes';
 import { CuentasDestino } from './pages/admin/cuentas-destino/cuentas-destino';
 import { MetodosPago } from './pages/admin/metodos-pago/metodos-pago';
 import { Usuarios } from './pages/admin/usuarios/usuarios';
+import { ClienteDetalle } from './pages/admin/clientes-detalle/clientes-detalle';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -29,6 +30,7 @@ export const routes: Routes = [
     { path: 'admin/metodosPago', component: MetodosPago, canActivate: [authGuard] },
     { path: 'admin/cuentasDestino', component: CuentasDestino, canActivate: [authGuard] },
     { path: 'admin/clientes', component: Clientes, canActivate: [authGuard] },
+    { path: 'admin/clientes/:id', component: ClienteDetalle, canActivate: [authGuard] },
     { path: 'admin/proveedores', component: Proveedores, canActivate: [authGuard] },
     { path: 'admin/usuarios', component: Usuarios, canActivate: [authGuard] },
 ];

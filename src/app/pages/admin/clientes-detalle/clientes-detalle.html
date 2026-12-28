@@ -1,0 +1,80 @@
+<div class="divPrincipal">
+    <div class="divContenedor">
+        <div class="divEncabezado">
+            <h1>Cuenta Corriente — {{ cliente?.nombre || 'Cargando...' }}</h1>
+            <button type="button" class="btnVolver" routerLink="/admin/clientes">← Volver a Clientes</button>
+        </div>
+
+        <!-- Resumen del Saldo + Registrar Pago -->
+        <div class="divTarjetasSeccion" *ngIf="cliente">
+            <div class="resumenCabecera">
+                <div>
+                    <span class="labelSaldo">Saldo Actual</span>
+                    <div class="valorSaldo" [class.saldoDeudor]="saldoNumerico > 0"
+                        [class.saldoAlDia]="!(saldoNumerico > 0)">
+                        {{ saldoNumerico | currency }}
+                    </div>
+                </div>
+                <span class="badgeEstado" [class.badgeDeudor]="saldoNumerico > 0"
+                    [class.badgeAlDia]="!(saldoNumerico > 0)">
+                    {{ saldoNumerico > 0 ? 'CON SALDO PENDIENTE' : 'AL DÍA' }}
+                </span>
+            </div>
+
+            <form class="formPago" [formGroup]="pagoForm" (ngSubmit)="registrarPago()">
+                <div class="divCampo">
+                    <label for="fecha">Fecha del Pago</label>
+                    <input type="date" id="fecha" formControlName="fecha" class="inputs" />
+                </div>
+
+                <div class="divCampo">
+                    <label for="monto">Monto del Pago ($)</label>
+                    <input type="number" id="monto" formControlName="monto" min="0.01" step="0.01"
+                        class="inputs inputFoco" placeholder="0.00" />
+                </div>
+
+                <button type="submit" class="btnPrimario" [disabled]="pagoForm.invalid || guardando">
+                    {{ guardando ? 'Registrando...' : 'Registrar Pago' }}
+                </button>
+            </form>
+        </div>
+
+        <!-- Historial de Ventas y Pagos -->
+        <div class="divTarjetasSeccion">
+            <h2>Historial de Movimientos ({{ movimientos.length }})</h2>
+
+            <div class="tablaResponsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Monto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let mov of movimientos">
+                            <td>{{ mov.idMovimiento }}</td>
+                            <td>{{ mov.fecha }}</td>
+                            <td>
+                                <span class="badgeTabla" [class.badgeVenta]="mov.tipo === 'Venta'"
+                                    [class.badgePago]="mov.tipo === 'Pago'">
+                                    {{ mov.tipo }}
+                                </span>
+                            </td>
+                            <td [class.saldoDeudor]="mov.tipo === 'Venta'" [class.saldoAlDia]="mov.tipo === 'Pago'">
+                                <strong>
+                                    {{ mov.tipo === 'Pago' ? '-' : '+' }}{{ obtenerMontoNumerico(mov) | currency }}
+                                </strong>
+                            </td>
+                        </tr>
+                        <tr *ngIf="movimientos.length === 0">
+                            <td colspan="5" class="filaVacia">Este cliente todavía no registra movimientos.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
