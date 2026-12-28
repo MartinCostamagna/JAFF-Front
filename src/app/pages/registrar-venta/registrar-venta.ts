@@ -117,7 +117,6 @@ export class RegistrarVenta implements OnInit {
       this.recalcularCobro();
     });
 
-    // Autocompletar el vuelto entregado cuando cambia "Abona con"
     this.registroVentaForm.get('pagaCon')?.valueChanges.subscribe((pagaCon) => {
       const montoACubrir = this.obtenerMontoACubrirHoy();
       const vuelto = Math.max(0, (Number(pagaCon) || 0) - montoACubrir);

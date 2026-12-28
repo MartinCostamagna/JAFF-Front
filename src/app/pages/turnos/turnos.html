@@ -1,0 +1,150 @@
+<div class="divPrincipal">
+    <div class="divContenedor">
+        <div class="divEncabezado">
+            <h1>Gestión de Turnos</h1>
+            <button type="button" class="btnVolver" routerLink="/inicio">← Volver al Inicio</button>
+        </div>
+
+        <!-- Tarjeta 1: Estado actual (Abrir o Cerrar Turno) -->
+        <div class="divTarjetasSeccion">
+            <div class="estadoCabecera">
+                <h2>Estado Actual</h2>
+                <span class="badgeEstado" [class.badgeAbierto]="turnoActivo" [class.badgeCerrado]="!turnoActivo">
+                    {{ turnoActivo ? 'ABIERTO' : 'CERRADO' }}
+                </span>
+            </div>
+
+            <!-- Caso A: NO hay turno abierto -->
+            <div *ngIf="!turnoActivo" class="bloqueSinTurno">
+                <p>No hay ningún turno abierto en este momento. Ingresá el efectivo inicial en caja para abrir el turno.
+                </p>
+                <form class="formCerrar" [formGroup]="abrirTurnoForm" (ngSubmit)="abrirTurno()">
+                    <div class="divCampo">
+                        <label for="montoInicial">Efectivo Inicial en Caja ($)</label>
+                        <input type="number" id="montoInicial" formControlName="montoInicial" min="0" step="0.01"
+                            class="inputs inputFoco" placeholder="0.00" />
+                    </div>
+                    <button type="submit" class="btnPrimario" [disabled]="abrirTurnoForm.invalid">
+                        Abrir Turno
+                    </button>
+                </form>
+            </div>
+
+            <!-- Caso B: HAY turno abierto -->
+            <div *ngIf="turnoActivo" class="bloqueTurnoActivo">
+                <div class="infoTurnoGrid">
+                    <div class="datoBox">
+                        <span class="datoLabel">Turno #</span>
+                        <strong class="datoValor">{{ turnoActivo.idTurno }}</strong>
+                    </div>
+                    <div class="datoBox">
+                        <span class="datoLabel">Fecha Inicio</span>
+                        <strong class="datoValor">{{ turnoActivo.fechaInicio }}</strong>
+                    </div>
+                    <div class="datoBox">
+                        <span class="datoLabel">Hora Inicio</span>
+                        <strong class="datoValor">{{ turnoActivo.horaInicio }}</strong>
+                    </div>
+                    <div class="datoBox">
+                        <span class="datoLabel">Usuario</span>
+                        <strong class="datoValor">
+                            {{ turnoActivo.usuario?.nombre || turnoActivo.usuario?.username || ('ID ' +
+                            turnoActivo.idUsuario) }}
+                        </strong>
+                    </div>
+                    <div class="datoBox">
+                        <span class="datoLabel">Efectivo Inicial</span>
+                        <strong class="datoValor">{{ turnoActivo.montoInicial | currency }}</strong>
+                    </div>
+                </div>
+
+                <form class="formCerrar" [formGroup]="cerrarTurnoForm" (ngSubmit)="cerrarTurno()">
+                    <div class="divCampo">
+                        <label for="montoEfectivoContado">Efectivo Contado en Caja ($)</label>
+                        <input type="number" id="montoEfectivoContado" formControlName="montoEfectivoContado" min="0"
+                            step="0.01" class="inputs inputFoco" placeholder="0.00" />
+                    </div>
+                    <button type="submit" class="btnCerrar" [disabled]="cerrarTurnoForm.invalid">
+                        Cerrar Turno
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tarjeta intermedia: Resumen del último cierre recién realizado -->
+        <div class="divTarjetasSeccion resumenCierre" *ngIf="ultimoTurnoCerrado">
+            <h2>Resumen del Cierre — Turno #{{ ultimoTurnoCerrado.idTurno }}</h2>
+            <div class="infoTurnoGrid">
+                <div class="datoBox">
+                    <span class="datoLabel">Efectivo Esperado</span>
+                    <strong class="datoValor">{{ ultimoTurnoCerrado.montoEfectivoEsperado | currency }}</strong>
+                </div>
+                <div class="datoBox">
+                    <span class="datoLabel">Efectivo Contado</span>
+                    <strong class="datoValor">{{ ultimoTurnoCerrado.montoEfectivoContado | currency }}</strong>
+                </div>
+                <div class="datoBox">
+                    <span class="datoLabel">Diferencia</span>
+                    <strong class="datoValor" [class.difPositiva]="ultimoTurnoCerrado.diferencia > 0"
+                        [class.difNegativa]="ultimoTurnoCerrado.diferencia < 0">
+                        {{ ultimoTurnoCerrado.diferencia | currency }}
+                    </strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta 2: Historial de Turnos -->
+        <div class="divTarjetasSeccion">
+            <h2>Historial de Turnos ({{ listaTurnos.length }})</h2>
+
+            <div class="tablaResponsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Usuario</th>
+                            <th>Inicio</th>
+                            <th>Fin</th>
+                            <th>Estado</th>
+                            <th>Inicial</th>
+                            <th>Esperado</th>
+                            <th>Contado</th>
+                            <th>Diferencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let t of listaTurnos">
+                            <td><strong>{{ t.idTurno }}</strong></td>
+                            <td>
+                                {{ t.usuario?.nombre ? (t.usuario.nombre + ' ' + (t.usuario.apellido || '')) : ('ID ' +
+                                t.idUsuario) }}
+                            </td>
+                            <td>{{ t.fechaInicio }} <small class="textoHora">{{ t.horaInicio }}</small></td>
+                            <td>
+                                <ng-container *ngIf="t.fechaFin; else enCurso">
+                                    {{ t.fechaFin }} <small class="textoHora">{{ t.horaFin }}</small>
+                                </ng-container>
+                                <ng-template #enCurso>—</ng-template>
+                            </td>
+                            <td>
+                                <span class="badgeTabla" [class.badgeAbierto]="t.estado === 'Abierto'"
+                                    [class.badgeCerrado]="t.estado === 'Cerrado'">
+                                    {{ t.estado }}
+                                </span>
+                            </td>
+                            <td>{{ t.montoInicial | currency }}</td>
+                            <td>{{ t.montoEfectivoEsperado !== null ? (t.montoEfectivoEsperado | currency) : '—' }}</td>
+                            <td>{{ t.montoEfectivoContado !== null ? (t.montoEfectivoContado | currency) : '—' }}</td>
+                            <td [class.difPositiva]="t.diferencia > 0" [class.difNegativa]="t.diferencia < 0">
+                                <strong>{{ t.diferencia !== null ? (t.diferencia | currency) : '—' }}</strong>
+                            </td>
+                        </tr>
+                        <tr *ngIf="listaTurnos.length === 0">
+                            <td colspan="9" class="filaVacia">Todavía no hay turnos registrados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

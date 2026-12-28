@@ -14,4 +14,18 @@ export class TurnoService {
     verificarTurnoActivo(): Observable<any> {
         return this.http.get<any>(`${this.baseUrl}/activo`);
     }
+
+    obtenerTurnos(): Observable<any[]> {
+        return this.http.get<any[]>(this.baseUrl);
+    }
+
+    abrirTurno(dto: { fechaInicio: string; horaInicio: string; idUsuario: number; montoInicial: number; }): Observable<any> {
+        return this.http.post<any>(this.baseUrl, dto);
+    }
+
+    cerrarTurno(idTurno: number, montoEfectivoContado: number): Observable<any> {
+        return this.http.patch<any>(`${this.baseUrl}/${idTurno}/cerrar`, {
+            montoEfectivoContado
+        });
+    }
 }

@@ -269,9 +269,43 @@ button:disabled {
     color: white;
 }
 
+.formProveedorCosto {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.divAccionesInline {
+    display: flex;
+    gap: 8px;
+}
+
+.btnTablaUsar {
+    height: 30px;
+    padding: 0 14px;
+    background-color: #d4edda;
+    color: #155724;
+    font-size: 0.85rem;
+}
+
+.btnTablaUsar:hover {
+    background-color: #28a745;
+    color: white;
+}
+
 @media screen and (max-width: 768px) {
     .campoAncho {
         grid-column: span 1;
+    }
+
+    .formProveedorCosto {
+        grid-template-columns: 1fr;
+    }
+
+    .divAccionesInline,
+    .divAccionesInline button {
+        width: 100%;
     }
 }
 

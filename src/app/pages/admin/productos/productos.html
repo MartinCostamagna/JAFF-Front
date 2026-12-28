@@ -99,6 +99,71 @@
             </form>
         </div>
 
+        <!-- Tarjeta intermedia: Costos por Proveedor (solo en modo edición) -->
+        <div class="divTarjetasSeccion" *ngIf="productoEditando">
+            <h2>Costos por Proveedor — {{ productoEditando.descripcion }}</h2>
+
+            <form class="formProveedorCosto" [formGroup]="proveedorCostoForm" (ngSubmit)="guardarCostoProveedor()">
+                <div class="divCampo">
+                    <label for="idProveedorCosto">Proveedor</label>
+                    <select id="idProveedorCosto" formControlName="idProveedor" class="inputs">
+                        <option [ngValue]="null">-- Seleccionar proveedor --</option>
+                        <option *ngFor="let prov of listaProveedores" [ngValue]="prov.idProveedor">
+                            {{ prov.nombre }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="divCampo">
+                    <label for="precioCostoProv">Precio de Costo ($)</label>
+                    <input type="number" id="precioCostoProv" formControlName="precioCosto" min="0" step="0.01"
+                        class="inputs" placeholder="0.00" />
+                </div>
+
+                <div class="divAccionesInline">
+                    <button type="submit" class="btnPrimario" [disabled]="proveedorCostoForm.invalid">
+                        {{ costoProveedorEditando ? 'Actualizar Costo' : 'Asociar Proveedor' }}
+                    </button>
+                    <button type="button" class="btnSecundario" *ngIf="costoProveedorEditando"
+                        (click)="cancelarEdicionCosto()">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+
+            <div class="tablaResponsive" style="margin-top: 15px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="textoIzquierda">Proveedor</th>
+                            <th>Precio Costo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let pp of costosPorProveedor">
+                            <td class="textoIzquierda">
+                                <strong>{{ obtenerNombreProveedor(pp) }}</strong>
+                            </td>
+                            <td><strong>{{ pp.precioCosto | currency }}</strong></td>
+                            <td class="celdaAcciones">
+                                <button type="button" class="btnTablaUsar" (click)="usarCostoParaCalculo(pp)">
+                                    Usar este costo
+                                </button>
+                                <button type="button" class="btnTablaEditar" (click)="editarCostoProveedor(pp)">
+                                    Editar
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="costosPorProveedor.length === 0">
+                            <td colspan="3" class="filaVacia">Este producto todavía no tiene proveedores asociados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
         <!-- Listado de Productos -->
         <div class="divTarjetasSeccion">
             <div class="divBarraTabla">

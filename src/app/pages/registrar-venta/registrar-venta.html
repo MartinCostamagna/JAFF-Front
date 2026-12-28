@@ -78,7 +78,6 @@
 
                 <!-- Panel de Cobro -->
                 <div class="divPanelCobro">
-                    <!-- Columna Izquierda: Modalidad, Medios de Pago y Cliente -->
                     <div class="divControlesPago">
                         <div class="divFilaControl">
                             <div class="divCampoControl">
@@ -90,7 +89,6 @@
                                 </select>
                             </div>
 
-                            <!-- Medio de pago y cuenta destino (visible en Pago Total o Mixto) -->
                             <div class="divCampoControl"
                                 *ngIf="registroVentaForm.get('tipoCobro')?.value !== 'CUENTA_CORRIENTE'">
                                 <label for="idMetodoPago">Medio de Pago</label>
@@ -113,7 +111,6 @@
                                 </select>
                             </div>
 
-                            <!-- Selector de cliente (visible en Cuenta Corriente o Mixto) -->
                             <div class="divCampoControl" *ngIf="registroVentaForm.get('tipoCobro')?.value !== 'TOTAL'">
                                 <label for="idCliente">Cliente (Cuenta Corriente)</label>
                                 <select id="idCliente" formControlName="idCliente" class="inputs">
@@ -125,7 +122,6 @@
                             </div>
                         </div>
 
-                        <!-- Desglose para Pago Mixto -->
                         <div class="divCajaResaltada" *ngIf="registroVentaForm.get('tipoCobro')?.value === 'MIXTO'">
                             <div class="divCampoControl">
                                 <label for="montoAbonado">Monto que entrega hoy ($)</label>
@@ -138,7 +134,6 @@
                             </div>
                         </div>
 
-                        <!-- Desglose para Efectivo y Vuelto -->
                         <div class="divCajaResaltada divCajaEfectivo"
                             *ngIf="registroVentaForm.get('tipoCobro')?.value !== 'CUENTA_CORRIENTE' && esEfectivo()">
                             <div class="divCampoControl">

@@ -14,8 +14,9 @@
             <div class="tarjetaAccion">
                 <h3>Mi Turno</h3>
                 <p class="status">Estado: <strong>{{ turnoAbierto ? 'ABIERTO' : 'CERRADO' }}</strong></p>
-                <button class="btnSecundario" *ngIf="!turnoAbierto">ABRIR TURNO</button>
-                <button class="btnSecundario" *ngIf="turnoAbierto">CERRAR TURNO</button>
+                <button class="btnSecundario" routerLink="/turnos">
+                    {{ turnoAbierto ? 'CERRAR TURNO' : 'ABRIR TURNO' }}
+                </button>
             </div>
 
             <div class="tarjetaAccion">
